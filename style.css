@@ -1,0 +1,1595 @@
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    background:#0b4f9c;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 5%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+/* LOGO */
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    object-fit:cover;
+    background:white;
+}
+
+.logo span{
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+}
+
+/* MENU */
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+.nav-links li a{
+    color:white;
+    text-decoration:none;
+    font-size:17px;
+    font-weight:500;
+    transition:0.3s;
+    padding:8px 12px;
+}
+
+.nav-links li a:hover{
+    background:white;
+    color:#0b4f9c;
+    border-radius:5px;
+}
+
+/* MOBILE BUTTON */
+.menu-btn{
+    color:white;
+    font-size:28px;
+    display:none;
+    cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:80px;
+        left:0;
+        width:100%;
+        background:#0b4f9c;
+        flex-direction:column;
+        text-align:center;
+        display:none;
+        padding:20px 0;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .nav-links li{
+        margin:10px 0;
+    }
+
+    .logo span{
+        font-size:18px;
+    }
+
+    .logo img{
+        width:45px;
+        height:45px;
+    }
+}
+/* =================================
+   HERO BANNER SLIDER
+================================= */
+
+.slider{
+    margin-top: 4px;
+    width:100%;
+    height:70vh;
+    position:relative;
+    overflow:hidden;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:opacity 1s ease-in-out;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.slide-btn{
+    display:inline-block;
+    padding:14px 35px;
+    background:#0b4f9c;
+    color:green;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.slide-btn:hover{
+    background:#08376d;
+    transform:translateY(-3px);
+}
+
+/* =================================
+   COURSES SECTION
+================================= */
+
+.courses{
+    padding:80px 5%;
+    background:#f5f7fa;
+    padding-top: 20px;
+}
+
+.courses h2{
+    text-align:center;
+    font-size:45px;
+    color:#0b4f9c;
+    margin-bottom:50px;
+}
+
+.course-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+}
+
+.course-card{
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    position:relative;
+    transition:.5s;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+/* Premium Hover */
+
+.course-card:hover{
+    transform:translateY(-15px);
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+.image-box{
+    overflow:hidden;
+    position:relative;
+}
+
+.image-box img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    transition:.8s;
+}
+
+.course-card:hover .image-box img{
+    transform:scale(1.15);
+}
+
+/* Blue Overlay */
+
+.image-box::after{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(11,79,156,.35);
+    opacity:0;
+    transition:.5s;
+}
+
+.course-card:hover .image-box::after{
+    opacity:1;
+}
+
+/* Content */
+
+.course-content{
+    padding:25px;
+}
+
+.course-content h3{
+    text-align:center;
+    color:#0b4f9c;
+    margin-bottom:15px;
+    font-size:28px;
+    transition:.4s;
+}
+
+.course-card:hover h3{
+    letter-spacing:1px;
+}
+
+.course-content p{
+    line-height:1.8;
+    color:#555;
+    margin-bottom:20px;
+}
+
+.discover-btn{
+    display:inline-block;
+    padding:12px 25px;
+    border:2px solid #0b4f9c;
+    text-decoration:none;
+    color:#0b4f9c;
+    border-radius:6px;
+    transition:.4s;
+}
+
+.course-card:hover .discover-btn{
+    background:#0b4f9c;
+    color:#fff;
+}
+
+/* Shine Effect */
+
+.course-card::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:60px;
+    height:100%;
+    background:rgba(255,255,255,.3);
+    transform:skewX(-25deg);
+    transition:.8s;
+}
+
+.course-card:hover::before{
+    left:130%;
+}
+
+/* =================================
+   WHY OUR SCHOOL
+================================= */
+
+.why-school{
+    padding:80px 5%;
+    background:#0b4f9c;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    color:white;
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#ddd;
+    font-size:18px;
+}
+
+.why-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.why-card{
+    background:white;
+    border-radius:15px;
+    padding:40px 20px;
+    text-align:center;
+    transition:.4s;
+    cursor:pointer;
+}
+
+.why-card h3{
+    font-size:45px;
+    color:#0b4f9c;
+    margin-bottom:10px;
+}
+
+.why-card p{
+    font-size:18px;
+    color:#555;
+}
+
+.why-card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+/* ==========================
+   DIRECTOR MESSAGE
+========================== */
+
+.director-section{
+    padding:100px 5%;
+    background:#f8f9fc;
+    overflow:hidden;
+}
+
+.director-container{
+    max-width:1300px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.director-content h2{
+    font-size:45px;
+    color:#0b4f9c;
+    margin-bottom:25px;
+}
+
+.director-content p{
+    font-size:18px;
+    line-height:1.9;
+    color:#555;
+    margin-bottom:18px;
+}
+
+.director-content h4{
+    margin-top:20px;
+    color:#0b4f9c;
+    font-size:26px;
+}
+
+.director-content span{
+    color:#777;
+}
+
+.director-image{
+    text-align:center;
+}
+
+.director-image img{
+    width:100%;
+    max-width:450px;
+
+    border-radius:20px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.15);
+}
+
+/* Animation Start State */
+
+.reveal-left{
+    opacity:0;
+    transform:translateX(-100px);
+    transition:all 1s ease;
+}
+
+.reveal-right{
+    opacity:0;
+    transform:translateX(100px);
+    transition:all 1s ease;
+}
+
+/* Animation Active */
+
+.reveal-left.active,
+.reveal-right.active{
+    opacity:1;
+    transform:translateX(0);
+}
+
+
+/* ==========================
+   STUDENT REVIEW SLIDER
+========================== */
+
+.testimonial-section{
+    padding:80px 5%;
+    background:#f8f9fc;
+    position:relative;
+}
+
+.testimonial-heading{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.testimonial-heading h2{
+    font-size:42px;
+    color:#0b4f9c;
+}
+
+.testimonial-heading p{
+    color:#666;
+}
+
+.testimonial-wrapper{
+    overflow:hidden;
+}
+
+.testimonial-track{
+    display:flex;
+    gap:25px;
+    transition:0.5s ease;
+}
+
+.review-card{
+    min-width:450px;
+    background:#fff;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    transition:.4s;
+}
+
+.review-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,0,0,.18);
+}
+
+.review-card img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #0b4f9c;
+    margin:15px 0;
+    transition:.4s;
+}
+
+.review-card:hover img{
+    transform:scale(1.1);
+}
+
+.review-card h4{
+    color:#0b4f9c;
+    margin-top:10px;
+}
+
+.review-btn{
+    position:absolute;
+    top:55%;
+    transform:translateY(-50%);
+    width:55px;
+    height:55px;
+    border:none;
+    border-radius:50%;
+    background:#0b4f9c;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    z-index:100;
+}
+
+.prev-btn{
+    left:10px;
+}
+
+.next-btn{
+    right:10px;
+}
+
+.review-btn:hover{
+    background:#08376d;
+}
+
+/* ==========================
+   VIDEO REVIEW SECTION
+========================== */
+
+.video-testimonials{
+    padding:80px 5%;
+    background:#f8f9fc;
+}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-heading h2{
+    font-size:42px;
+    color:#0b4f9c;
+}
+
+.section-heading p{
+    color:#666;
+    margin-top:10px;
+}
+
+.video-card{
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    position:relative;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    transition:.4s;
+}
+
+.video-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,0,0,.18);
+}
+
+.video-card img{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.video-card:hover img{
+    transform:scale(1.08);
+}
+
+.play-icon{
+    position:absolute;
+    top:45%;
+    left:50%;
+    transform:translate(-50%,-50%);
+
+    width:75px;
+    height:75px;
+
+    border-radius:50%;
+
+    background:#0b4f9c;
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:30px;
+}
+
+.video-card h4{
+    padding:18px;
+    color:#0b4f9c;
+}
+
+.swiper-button-next,
+.swiper-button-prev{
+    color:#0b4f9c;
+}
+
+.swiper-pagination-bullet-active{
+    background:#0b4f9c;
+}
+
+/* ==========================
+   FAQ SECTION
+========================== */
+
+.faq-section{
+    position:relative;
+    padding:100px 20px;
+    background:url("https://princeeduhub.com/images/bg/slider/NEET2024.jpg");
+    background-size:cover;
+    background-position:center;
+    overflow:hidden;
+}
+
+/* Blue Transparent Layer */
+
+.faq-overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(11,79,156,0.85);
+}
+
+.faq-container{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+    margin:auto;
+    background:#ffffffee;
+    border-radius:20px;
+    padding:40px;
+}
+
+.faq-container h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#222;
+    font-size:42px;
+}
+
+.faq-item{
+    margin-bottom:15px;
+}
+
+.faq-question{
+    width:100%;
+    background:#dfeaf4;
+    border:none;
+    padding:20px;
+    font-size:22px;
+    text-align:left;
+    cursor:pointer;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.faq-answer{
+    display:none;
+    background:white;
+    padding:20px;
+    border-radius:0 0 10px 10px;
+}
+
+.faq-answer p{
+    line-height:1.8;
+    color:#555;
+}
+
+/* ==========================
+        FOOTER
+========================== */
+
+.footer{
+    background:#1f2121;
+    color:white;
+    padding-top:60px;
+}
+
+.footer-container{
+    width:90%;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+}
+
+.footer-box h3{
+    margin-bottom:20px;
+    font-size:24px;
+}
+
+.footer-box p{
+    line-height:1.8;
+    color:#ddd;
+}
+
+.footer-box ul{
+    list-style:none;
+}
+
+.footer-box ul li{
+    margin-bottom:12px;
+}
+
+.footer-box ul li a{
+    color:#ddd;
+    text-decoration:none;
+}
+
+.footer-box ul li a:hover{
+    color:white;
+}
+
+.social-links{
+    margin-top:20px;
+}
+
+.social-links a{
+    display:inline-block;
+    margin-right:12px;
+    color:white;
+    text-decoration:none;
+}
+
+.social-links a:hover{
+    color:#ffd700;
+}
+
+/* Map */
+
+.footer-box iframe{
+    width:100%;
+    height:220px;
+    border:none;
+    border-radius:10px;
+}
+
+/* Copyright */
+
+.footer-bottom{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    background:#08376d;
+}
+
+/* ==========================
+
+        Facility Page 
+
+========================== */
+.facility-banner{
+    height:60vh;
+
+    background:url('https://princeeduhub.com/images/bg/slider/NEET2024.jpg');
+
+    background-size:cover;
+    background-position:center;
+
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.banner-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.55);
+}
+
+.banner-content{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    color:white;
+}
+
+.banner-content h1{
+    font-size:60px;
+}
+
+.banner-content p{
+    margin-top:15px;
+    font-size:22px;
+}
+.facility-intro{
+    padding:80px 5%;
+    text-align:center;
+}
+
+.facility-intro h2{
+    font-size:42px;
+    color:#0b4f9c;
+    margin-bottom:20px;
+}
+
+.facility-intro p{
+    max-width:900px;
+    margin:auto;
+    line-height:1.9;
+    color:#666;
+}
+/* ==========================
+Facility Grid 
+========================== */
+.facility-grid-section{
+    padding:80px 5%;
+    background:#0b4f9c;
+}
+
+.facility-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+}
+
+.facility-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+    transition:.4s;
+}
+
+.facility-card:hover{
+    transform:translateY(-10px);
+}
+
+.facility-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.facility-card:hover img{
+    transform:scale(1.08);
+}
+
+.facility-card h3{
+    padding:20px;
+    text-align:center;
+    color:#0b4f9c;
+}
+
+/* ==========================
+   HOSTEL SECTION
+========================== */
+
+.hostel-section{
+    padding:100px 5%;
+}
+
+.hostel-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+
+    margin-bottom:100px;
+}
+
+.hostel-content h2{
+    font-size:42px;
+    color:#0b4f9c;
+    margin-bottom:25px;
+}
+
+.hostel-content p{
+    line-height:1.9;
+    color:#666;
+    margin-bottom:15px;
+}
+
+.hostel-image img{
+    width:100%;
+    height:450px;
+    object-fit:cover;
+
+    border-radius:20px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.15);
+}
+
+/* Animation */
+
+.reveal-left{
+    opacity:0;
+    transform:translateX(-100px);
+    transition:1s ease;
+}
+
+.reveal-right{
+    opacity:0;
+    transform:translateX(100px);
+    transition:1s ease;
+}
+
+.reveal-left.active,
+.reveal-right.active{
+    opacity:1;
+    transform:translateX(0);
+}
+
+/* =====================================
+   WHY STUDENTS PREFER OUR HOSTELS START
+===================================== */
+
+.hostel-benefits{
+    padding:100px 5%;
+    background:#f8f9fc;
+}
+
+.benefit-heading{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.benefit-heading h2{
+    font-size:42px;
+    color:#0b4f9c;
+    font-weight:700;
+}
+
+.line{
+    width:80px;
+    height:4px;
+    background:#f5b400;
+    margin:15px auto 25px;
+}
+
+.benefit-heading p{
+    max-width:900px;
+    margin:auto;
+    color:#666;
+    line-height:1.8;
+    font-size:17px;
+}
+
+.benefit-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.benefit-card{
+    background:#fff;
+    padding:30px;
+    border-radius:12px;
+
+    border-left:4px solid #0b4f9c;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+    transition:.4s ease;
+}
+
+.benefit-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+.icon{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.benefit-card h3{
+    margin-bottom:10px;
+    color:#333;
+    font-size:22px;
+}
+
+.benefit-card p{
+    color:#666;
+    line-height:1.7;
+}
+
+/* =====================================
+   HOSTEL FEE STRUCTURE START
+===================================== */
+
+.hostel-fee-section{
+    padding:100px 5%;
+    background:#f8f9fc;
+}
+
+.fee-heading{
+    background:#0b4f9c;
+    color:#fff;
+    text-align:center;
+    padding:30px;
+    border-radius:10px;
+    margin-bottom:40px;
+}
+
+.fee-heading h2{
+    font-size:40px;
+}
+
+.fee-category{
+    background:#eef4ff;
+    color:#0b4f9c;
+
+    border-left:5px solid #0b4f9c;
+
+    padding:18px 20px;
+    font-size:22px;
+    font-weight:600;
+
+    margin:35px 0 20px;
+}
+
+.table-wrapper{
+    overflow-x:auto;
+}
+
+.fee-table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+}
+
+.fee-table th{
+    background:#f2f2f2;
+    padding:18px;
+    text-align:left;
+}
+
+.fee-table td{
+    padding:18px;
+    border-bottom:1px solid #eee;
+}
+
+.extra-fees{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.extra-item{
+    background:#fff;
+
+    border:1px solid #f1d4a7;
+
+    padding:18px 25px;
+
+    border-radius:10px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.extra-item strong{
+    color:#ff6b00;
+}
+
+/* =====================================
+   TRANSPORT FACILITY SECTION START
+===================================== */
+
+.transport-section{
+    padding:100px 5%;
+    background:#fff;
+}
+
+.transport-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.transport-image img{
+    width:100%;
+    height:450px;
+    object-fit:cover;
+
+    border-radius:20px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.15);
+}
+
+.transport-content h2{
+    font-size:42px;
+    color:#0b4f9c;
+    margin-bottom:25px;
+}
+
+.transport-content p{
+    color:#666;
+    line-height:1.9;
+    margin-bottom:15px;
+}
+
+/* =====================================
+   TRANSPORT FEE STRUCTURE START
+===================================== */
+
+.transport-fee-section{
+    padding:100px 5%;
+    background:#f8f9fc;
+}
+
+.transport-fee-heading{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.transport-fee-heading h2{
+    color:#0b4f9c;
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.transport-fee-heading p{
+    color:#666;
+    max-width:800px;
+    margin:auto;
+}
+
+.transport-fee-table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    
+}
+
+.transport-fee-table th{
+    background:#0b4f9c;
+    color:white;
+    padding:18px;
+    text-align:center;
+}
+
+.transport-fee-table td{
+    padding:18px;
+    border-bottom:1px solid #eee;
+     text-align:center;
+}
+
+.transport-fee-table tr:hover{
+    background:#f5f9ff;
+}
+
+.transport-note{
+    margin-top:20px;
+    text-align:center;
+    color:#666;
+    font-style:italic;
+}
+
+/* =====================================
+   WHY CHOOSE OUR COURSES START
+===================================== */
+
+.course-benefits{
+    padding:100px 5%;
+    background:#f8f9fc;
+}
+
+.benefit-heading{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.benefit-heading span{
+    color:#f5b400;
+    font-weight:600;
+}
+
+.benefit-heading h2{
+    font-size:48px;
+    color:#0b4f9c;
+    margin:15px 0;
+}
+
+.benefit-heading p{
+    color:#666;
+}
+
+.benefit-grid{
+    display:grid;
+
+    grid-template-columns:
+    2fr 1fr 1fr;
+
+    gap:25px;
+}
+
+.benefit-card{
+    background:#fff;
+
+    border-radius:25px;
+
+    padding:35px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+    transition:.4s;
+}
+
+.benefit-card:hover{
+    transform:translateY(-10px);
+}
+
+.large-card{
+    grid-column:span 1;
+}
+
+.dark-card{
+    grid-column:span 2;
+
+    background:#18185a;
+    color:white;
+}
+
+.icon-box{
+    width:70px;
+    height:70px;
+
+    background:#eef5ff;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:18px;
+
+    font-size:30px;
+
+    margin-bottom:25px;
+}
+
+.white-icon{
+    background:white;
+}
+
+.benefit-card h3{
+    font-size:32px;
+    margin-bottom:15px;
+}
+
+#industry_name {
+    color: #f5b400;
+}
+
+.benefit-card p{
+    line-height:1.8;
+    color:#666;
+}
+
+.dark-card p{
+    color:#ddd;
+}
+
+.stats-row{
+    display:flex;
+    gap:30px;
+    margin-top:30px;
+}
+
+.stats-row h4{
+    color:#0b4f9c;
+    font-size:28px;
+}
+
+.dark-card ul{
+    margin-top:25px;
+    list-style:none;
+}
+
+.dark-card li{
+    margin-bottom:12px;
+    font-size:17px;
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media(max-width:1024px){
+
+    .courses-intro-container{
+        grid-template-columns:1fr;
+    }
+
+    .courses-intro-content{
+        text-align:center;
+    }
+     .courses-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+       .benefit-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .dark-card{
+        grid-column:span 2;
+    }
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .courses h2{
+        font-size:32px;
+    }
+
+    .image-box img{
+        height:220px;
+    }
+
+}
+/* For Mobile */
+
+@media(max-width:768px){
+
+    .slider{
+        height:15vh;
+    }
+      .courses{
+        padding:50px 35px;
+    }
+
+    .courses h2{
+        font-size:28px;
+        margin-bottom:30px;
+    }
+
+    .course-container{
+        grid-template-columns:1fr;
+        gap:25px;
+    }
+
+    .course-card{
+        width:100%;
+    }
+
+    .image-box img{
+        width:100%;
+        height:220px;
+        object-fit:cover;
+    }
+
+    .course-content{
+        padding:20px;
+    }
+
+    .course-content h3{
+        font-size:24px;
+    }
+
+    .course-content p{
+        font-size:15px;
+        line-height:1.7;
+    }
+
+    .discover-btn{
+        width:100%;
+        text-align:center;
+        padding:12px;
+    }
+     .why-school{
+        padding:60px 15px;
+    }
+
+    .section-title h2{
+        font-size:30px;
+    }
+
+    .why-grid{
+        grid-template-columns:1fr;
+    }
+
+    .why-card h3{
+        font-size:38px;
+    }
+
+       .review-heading h2{
+        font-size:30px;
+    }
+
+    .review-container{
+        grid-template-columns:1fr;
+    }
+
+    .testimonial-heading h2{
+        font-size:30px;
+    }
+
+    .review-card{
+        min-width:100%;
+    }
+
+    .review-btn{
+        width:45px;
+        height:45px;
+    }
+
+    .director-section{
+        padding:70px 20px;
+    }
+
+    .director-content h2{
+        font-size:30px;
+    }
+
+    .director-content p{
+        font-size:16px;
+        line-height:1.8;
+    }
+
+    .director-image img{
+        max-width:300px;
+    }
+      .facility-banner{
+        height:45vh;
+    }
+
+    .banner-content h1{
+        font-size:34px;
+    }
+
+    .banner-content p{
+        font-size:16px;
+        padding:0 20px;
+    }
+
+    .facility-intro h2{
+        font-size:30px;
+    }
+
+    .facility-grid{
+        grid-template-columns:1fr;
+    }
+    
+        .hostel-row{
+        display:flex;
+        flex-direction:column;
+        gap:25px;
+    }
+
+    .hostel-row.reverse{
+        display:flex;
+        flex-direction:column;
+    }
+
+    .hostel-content{
+        order:1;
+        text-align:center;
+    }
+
+    .hostel-image{
+        order:2;
+    }
+    .hostel-benefits{
+        padding:70px 20px;
+    }
+
+    .benefit-grid{
+        grid-template-columns:1fr;
+        gap:20px;
+    }
+
+    .benefit-heading h2{
+        font-size:28px;
+    }
+
+    .benefit-heading p{
+        font-size:15px;
+    }
+
+    .benefit-card{
+        padding:25px;
+    }
+        .hostel-fee-section{
+        padding:70px 20px;
+    }
+
+    .fee-heading h2{
+        font-size:26px;
+    }
+
+    .fee-category{
+        font-size:18px;
+    }
+
+    .extra-item{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
+      .transport-row{
+        grid-template-columns:1fr;
+        gap:40px;
+    }
+
+    .transport-content{
+        text-align:center;
+    }
+
+}
+
+
+
+
+/* For Tablet */
+@media (min-width: 620px) and (max-width: 1024px){
+ .slider{
+        height:40vh;
+    }
+     .why-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+
+    .review-card{
+        min-width:45%;
+    }
+
+    .video-card img{
+        height:350px;
+    }
+ .director-container{
+
+        grid-template-columns:1fr;
+        gap:40px;
+
+    }
+
+    .director-content{
+        text-align:center;
+    }
+
+    .director-content h2{
+        font-size:38px;
+    }
+
+    .facility-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .banner-content h1{
+        font-size:45px;
+    }
+
+      .hostel-row{
+        grid-template-columns:1fr;
+        gap:40px;
+    }
+
+    .hostel-content{
+        text-align:center;
+    }
+
+        .benefit-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .benefit-heading h2{
+        font-size:34px;
+    }
+     .fee-heading h2{
+        font-size:32px;
+    }
+
+      .transport-row{
+        grid-template-columns:1fr;
+        gap:40px;
+    }
+
+    .transport-content{
+        text-align:center;
+    }
+
+}
+
+
+
+
+
+

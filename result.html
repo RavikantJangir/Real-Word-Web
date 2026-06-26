@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Result</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f4f4;
+padding:20px;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+background:#fff;
+padding:30px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+h1,h2{
+text-align:center;
+color:#0d47a1;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#0d47a1;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#08306b;
+}
+
+.result{
+display:none;
+margin-top:20px;
+border:2px solid #0d47a1;
+padding:20px;
+border-radius:10px;
+background:#fafafa;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+table td,table th{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+table th{
+background:#0d47a1;
+color:white;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>PCP Sikar </h1>
+<h2>Scolarship Test Foundation 2026</h2>
+
+<input type="text" id="roll" placeholder="Enter Roll Number">
+
+<input type="text" id="father" placeholder="Enter Father's Name">
+
+<button onclick="getResult()">CHECK RESULT</button>
+
+<div class="result" id="resultBox"></div>
+
+</div>
+
+<script>
+
+const API="https://script.google.com/macros/s/AKfycbzrijpNqH5d5hLUZZfH5BbiTtrNyoyHklrLZvVTbOIjZ1J_3XOGDbEoRXRO8raFXXHWqQ/exec";
+
+async function getResult(){
+
+let roll=document.getElementById("roll").value;
+let father=document.getElementById("father").value;
+
+if(!roll || !father){
+alert("Please enter Roll Number and Father's Name");
+return;
+}
+
+let response=await fetch(
+API+
+"?roll="+encodeURIComponent(roll)+
+"&father="+encodeURIComponent(father)
+);
+
+let data=await response.json();
+
+if(!data.success){
+alert("Invalid Roll Number or Father's Name");
+return;
+}
+
+document.getElementById("resultBox").style.display="block";
+
+document.getElementById("resultBox").innerHTML=`
+
+<h2>Result Card</h2>
+
+<p><b>Student Name:</b> ${data.name}</p>
+<p><b>Father Name:</b> ${data.father}</p>
+<p><b>Roll Number:</b> ${data.roll}</p>
+
+<table>
+
+<tr>
+<th>Subject</th>
+<th>Marks</th>
+</tr>
+
+<tr>
+<td>Physics</td>
+<td>${data.physics}</td>
+</tr>
+
+<tr>
+<td>Chemistry</td>
+<td>${data.chemistry}</td>
+</tr>
+
+<tr>
+<td>Mathematics</td>
+<td>${data.mathematics}</td>
+</tr>
+
+<tr>
+<td>Biology</td>
+<td>${data.english}</td>
+</tr>
+
+</table>
+
+<h3>Total: ${data.total}</h3>
+
+<h3>Percentage: ${data.percentage}%</h3>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
